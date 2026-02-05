@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ana Clara 🤍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas para partículas -->
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- Mensagem de amor -->
+    <div class="love-message" id="loveMessage" style="display: none;">
+        Eu te amo,<br>Ana Clara 💗
+    </div>
+
+    <!-- Partículas flutuantes -->
+    <div id="particles"></div>
+    
+    <!-- Controle de música -->
+    <div class="music-control" id="musicControl">
+        <span id="musicIcon">🎵</span>
+    </div>
+    
+    <!-- Áudio de fundo -->
+    <audio id="bgMusic" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SEÇÃO 1: Abertura Cinematográfica -->
+    <section class="section active" id="section1">
+        <div class="content">
+            <h1 class="typewriter" id="openingText"></h1>
+            <p class="subtitle fade-in-delayed">Elas chegam ficando.</p>
+            <button class="btn-primary pulse" onclick="nextSection()">Vem comigo 🤍</button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: Nossa História -->
+    <section class="section" id="section2">
+        <div class="content">
+            <div class="story-block fade-in" data-delay="0">
+                <p>Foi aqui, dentro de casa…</p>
+            </div>
+            <div class="story-block fade-in" data-delay="1">
+                <p>Sem planejamento.</p>
+            </div>
+            <div class="story-block fade-in" data-delay="2">
+                <p>Sem expectativa.</p>
+            </div>
+            <div class="story-block fade-in" data-delay="3">
+                <p>Mas com algo diferente no ar.</p>
+            </div>
+            <button class="btn-primary pulse" onclick="nextSection()">Continuar 💫</button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: Momentos -->
+    <section class="section" id="section3">
+        <div class="content">
+            <div class="story-block fade-in" data-delay="0">
+                <p>As conversas foram ficando leves.</p>
+            </div>
+            <div class="story-block fade-in" data-delay="1">
+                <p>Os sorrisos mais fáceis.</p>
+            </div>
+            <div class="story-block fade-in" data-delay="2">
+                <p>E estar perto de você começou a fazer sentido.</p>
+            </div>
+            <button class="btn-primary pulse" onclick="nextSection()">Nossa história 🌸</button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: Galeria Emocional -->
+    <section class="section" id="section4">
+        <div class="content gallery-content">
+            <h2 class="fade-in">Momentos que ficaram</h2>
+            <div class="gallery">
+                <div class="photo-card" data-text="Esse sorriso">
+                    <img src="clarinha.jpg.png" alt="Ana Clara" onerror="this.onerror=null; this.src='foto1.png'; this.onerror=function(){this.src='foto1.jpeg';}">
+                    <div class="photo-overlay">
+                        <p>Esse sorriso</p>
+                    </div>
+                </div>
+                <div class="photo-card" data-text="Essa beleza">
+                    <img src="clarinha2.jpg.png" alt="Ana Clara" onerror="this.onerror=null; this.src='foto2.png'; this.onerror=function(){this.src='foto2.jpeg';}">
+                    <div class="photo-overlay">
+                        <p>Esse cabelo</p>
+                    </div>
+                </div>
+                <div class="photo-card" data-text="Essa perfeição">
+                    <img src="clarinha3.jpg.png" alt="Ana Clara" onerror="this.onerror=null; this.src='foto3.png'; this.onerror=function(){this.src='foto3.jpeg';}">
+                    <div class="photo-overlay">
+                        <p>Essa perfeição</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary pulse" onclick="nextSection()">Meu coração 💗</button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5: Carta do Coração -->
+    <section class="section" id="section5">
+        <div class="content letter-content">
+            <div class="letter">
+                <p class="handwritten" id="letterText"></p>
+            </div>
+            <button class="btn-primary pulse" onclick="nextSection()">Um passo bonito 🌷</button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 6: O Pedido -->
+    <section class="section" id="section6">
+        <div class="content">
+            <h1 class="fade-in main-question">Ana Clara...</h1>
+            <h2 class="fade-in-delayed question">Você aceita tentar comigo?</h2>
+            <p class="fade-in-more-delayed subtitle">Com calma. Com carinho.<br>Mas de verdade.</p>
+            <div class="buttons-container">
+                <button class="btn-yes pulse" onclick="celebrate()">Sim 🤍</button>
+                <button class="btn-no pulse" id="btnNo" onclick="runAway()">Não 💔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 7: Celebração Final -->
+    <section class="section celebration" id="section7">
+        <div class="content">
+            <h1 class="celebration-text" id="celebrationText">Então agora somos nós.</h1>
+            <p class="celebration-subtitle" id="celebrationSubtitle">Sem pressa.<br>Mas com verdade.</p>
+            <div class="hearts-explosion" id="heartsExplosion"></div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

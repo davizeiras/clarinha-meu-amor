@@ -1,0 +1,681 @@
+/* ═══════════════════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════════════════ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rosa-suave: #fde2e8;
+    --rosa-medio: #ffc4d6;
+    --pessego: #ffd4b8;
+    --dourado: #f4d9b8;
+    --branco-quente: #fff5f7;
+    --texto-escuro: #5a2a2a;
+    --rosa-botao: #e75480;
+    --rosa-hover: #d6456f;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--texto-escuro);
+    overflow-x: hidden;
+    background: linear-gradient(135deg, var(--branco-quente) 0%, var(--rosa-suave) 50%, var(--pessego) 100%);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    min-height: 100vh;
+    cursor: none;
+}
+
+* {
+    cursor: none;
+}
+
+/* Cursor customizado de partículas */
+.custom-cursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: normal;
+}
+
+.cursor-particle {
+    position: absolute;
+    font-size: 16px;
+    pointer-events: none;
+    transition: all 0.1s ease;
+}
+
+.cursor-particle:nth-child(1) { transform: translate(-8px, -8px); }
+.cursor-particle:nth-child(2) { transform: translate(8px, -8px); }
+.cursor-particle:nth-child(3) { transform: translate(-8px, 8px); }
+.cursor-particle:nth-child(4) { transform: translate(8px, 8px); }
+.cursor-particle:nth-child(5) { transform: translate(0, 0); }
+
+/* Animação de explosão ao clicar */
+.cursor-particle.explode {
+    animation: explodeParticle 0.6s ease-out forwards;
+}
+
+@keyframes explodeParticle {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0.5);
+        opacity: 0;
+    }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PARTÍCULAS FLUTUANTES
+   ═══════════════════════════════════════════════════════════ */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.6;
+    animation: float 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONTROLE DE MÚSICA
+   ═══════════════════════════════════════════════════════════ */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(231, 84, 128, 0.2);
+}
+
+.music-control:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 6px 20px rgba(231, 84, 128, 0.3);
+}
+
+.music-control span {
+    font-size: 24px;
+}
+
+.music-control.playing {
+    animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SEÇÕES
+   ═══════════════════════════════════════════════════════════ */
+.section {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.section.active {
+    display: flex;
+    animation: sectionFadeIn 1s ease;
+}
+
+@keyframes sectionFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content {
+    max-width: 800px;
+    text-align: center;
+    position: relative;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TIPOGRAFIA
+   ═══════════════════════════════════════════════════════════ */
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: var(--texto-escuro);
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: var(--texto-escuro);
+}
+
+p {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: var(--texto-escuro);
+}
+
+.subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMAÇÕES DE TEXTO
+   ═══════════════════════════════════════════════════════════ */
+.typewriter {
+    overflow: visible;
+    white-space: normal;
+    max-width: 100%;
+    margin: 0 auto;
+    display: block;
+}
+
+@keyframes typing {
+    from { 
+        width: 0;
+        opacity: 0;
+    }
+    to { 
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+.fade-in-delayed {
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+}
+
+.fade-in-more-delayed {
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.story-block {
+    opacity: 0;
+    transform: translateY(20px);
+    margin: 30px 0;
+}
+
+.story-block.visible {
+    animation: slideUp 0.8s ease forwards;
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BOTÕES
+   ═══════════════════════════════════════════════════════════ */
+button {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    padding: 16px 40px;
+    border: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--rosa-botao), var(--rosa-hover));
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 84, 128, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231, 84, 128, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(231, 84, 128, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(231, 84, 128, 0.5);
+    }
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff9eb5, var(--rosa-botao));
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 158, 181, 0.4);
+    margin: 10px;
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #999, #666);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin: 10px;
+    position: relative;
+    transition: none;
+    z-index: 100;
+}
+
+.btn-no.teleporting {
+    position: fixed;
+    transition: left 0.3s ease, top 0.3s ease;
+}
+
+.buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+    position: relative;
+    min-height: 80px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GALERIA EMOCIONAL
+   ═══════════════════════════════════════════════════════════ */
+.gallery-content h2 {
+    margin-bottom: 40px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.photo-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.photo-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(231, 84, 128, 0.3);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    transition: all 0.4s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+.photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(231, 84, 128, 0.9), transparent);
+    padding: 30px 20px;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.photo-card:hover .photo-overlay {
+    transform: translateY(0);
+}
+
+.photo-overlay p {
+    color: white;
+    font-size: 1.3rem;
+    font-family: 'Cormorant Garamond', serif;
+    margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CARTA DO CORAÇÃO
+   ═══════════════════════════════════════════════════════════ */
+.letter-content {
+    max-width: 600px;
+}
+
+.letter {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.letter::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(135deg, var(--rosa-medio), var(--pessego));
+    border-radius: 20px;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.handwritten {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--texto-escuro);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SEÇÃO DE CELEBRAÇÃO
+   ═══════════════════════════════════════════════════════════ */
+.celebration {
+    background: linear-gradient(135deg, var(--rosa-suave), var(--pessego), var(--dourado));
+    background-size: 400% 400%;
+    animation: gradientMove 3s ease infinite;
+}
+
+.celebration-text {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    animation: celebrationPulse 2s ease-in-out infinite;
+}
+
+@keyframes celebrationPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.celebration-subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    margin-top: 20px;
+}
+
+.hearts-explosion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* Canvas de partículas formando coração */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.love-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #ff1744;
+    text-align: center;
+    z-index: 10000;
+    opacity: 0;
+    text-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+    pointer-events: none;
+}
+
+.fade-out-text {
+    animation: fadeOutText 2s ease forwards;
+}
+
+.fade-in-love {
+    animation: fadeInLove 3s ease forwards;
+}
+
+@keyframes fadeOutText {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInLove {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   EFEITOS INTERATIVOS
+   ═══════════════════════════════════════════════════════════ */
+.glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 158, 181, 0.4), transparent);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVIDADE
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .section {
+        padding: 30px 15px;
+    }
+    
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .photo-card img {
+        height: 300px;
+    }
+    
+    .letter {
+        padding: 30px 20px;
+    }
+    
+    .buttons-container {
+        flex-direction: column;
+    }
+    
+    .btn-yes {
+        width: 100%;
+    }
+    
+    .music-control {
+        width: 45px;
+        height: 45px;
+        top: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .typewriter {
+        white-space: normal;
+        border-right: none;
+        animation: fadeIn 2s ease forwards;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .story-block {
+        margin: 20px 0;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMAÇÕES ESPECIAIS
+   ═══════════════════════════════════════════════════════════ */
+.breathe {
+    animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    to {
+        left: 100%;
+    }
+}
